@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://murateryalcin.github.io/sitemap.xml

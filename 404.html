@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#0b0a09" />
+  <title>404 — Sayfa Bulunamadı | Murat Eryalçın</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0a09'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23c8a46a' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='24' fill='%23e3cb98'%3EME%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b0a09;
+      --card: rgba(242, 238, 230, 0.035);
+      --border: rgba(200, 164, 106, 0.28);
+      --gold: #c8a46a;
+      --gold-light: #e3cb98;
+      --text: #f2eee6;
+      --muted: #a29b8f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 0%, rgba(200, 164, 106, 0.11) 0%, var(--bg) 62%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      text-align: center;
+    }
+    .top-bar {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .brand {
+      color: var(--gold-light);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .lang-btn {
+      background: rgba(242, 238, 230, 0.05);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+    .card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 38px 28px;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.65);
+    }
+    .code {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+      background: rgba(200, 164, 106, 0.1);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(1.65rem, 4.5vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.65;
+      margin-bottom: 26px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 650;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #d7b57a 0%, #b38b4d 100%);
+      color: #0b0a09;
+    }
+    .btn-secondary {
+      background: rgba(242, 238, 230, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .sub-links {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(242, 238, 230, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      font-size: 0.83rem;
+    }
+    .sub-links a {
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+    .sub-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a class="brand" href="/">Murat Eryalçın</a>
+    <button type="button" class="lang-btn" id="langBtn" aria-label="EN — Switch language to English" lang="en">EN</button>
+  </div>
+
+  <main class="card">
+    <span class="code" data-tr="404 • SAYFA BULUNAMADI" data-en="404 • PAGE NOT FOUND">404 • SAYFA BULUNAMADI</span>
+    <h1 data-tr="Aradığınız bağlantı taşınmış veya mevcut değil" data-en="This page has moved or does not exist">Aradığınız bağlantı taşınmış veya mevcut değil</h1>
+    <p data-tr="Murat Eryalçın resmi sanatçı arşivine, yeni tekli Hükümsüz’e veya tüm dijital dinleme bağlantılarına aşağıdan ulaşabilirsiniz." data-en="Explore Murat Eryalçın’s official artist archive, listen to the latest single Hükümsüz, or open all streaming links below.">Murat Eryalçın resmi sanatçı arşivine, yeni tekli Hükümsüz’e veya tüm dijital dinleme bağlantılarına aşağıdan ulaşabilirsiniz.</p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="/" id="homeLink" data-tr="Ana Sayfaya Dön" data-en="Back to Official Site">Ana Sayfaya Dön</a>
+      <a class="btn btn-secondary" href="/?s=hukumsuz" id="singleLink" data-tr="▶ Yeni Tekli: Hükümsüz" data-en="▶ Latest Single: Hükümsüz">▶ Yeni Tekli: Hükümsüz</a>
+    </div>
+
+    <div class="sub-links">
+      <a href="/dinle-media/kopru/" data-tr="Hızlı Dinleme Köprüsü" data-en="Smart Streaming Hub">Hızlı Dinleme Köprüsü</a>
+      <a href="/#diskografi" data-tr="Tüm Diskografi" data-en="Full Discography">Tüm Diskografi</a>
+      <a href="/#biyografi" data-tr="Biyografi" data-en="Biography">Biyografi</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var cur = 'tr';
+      var btn = document.getElementById('langBtn');
+      function apply(lang) {
+        cur = lang === 'en' ? 'en' : 'tr';
+        document.documentElement.lang = cur;
+        document.title = cur === 'en'
+          ? '404 — Page Not Found | Murat Eryalçın'
+          : '404 — Sayfa Bulunamadı | Murat Eryalçın';
+        var nodes = document.querySelectorAll('[data-tr]');
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].textContent = nodes[i].getAttribute('data-' + cur);
+        }
+        document.getElementById('homeLink').setAttribute('href', cur === 'en' ? '/?lang=en' : '/');
+        document.getElementById('singleLink').setAttribute('href', cur === 'en' ? '/?s=hukumsuz&lang=en' : '/?s=hukumsuz');
+        btn.textContent = cur === 'tr' ? 'EN' : 'TR';
+        btn.lang = cur === 'tr' ? 'en' : 'tr';
+        btn.setAttribute('aria-label', cur === 'tr' ? 'EN — Switch language to English' : 'TR — Dili Türkçeye çevir');
+      }
+      btn.addEventListener('click', function () {
+        var next = cur === 'tr' ? 'en' : 'tr';
+        try { localStorage.setItem('me_lang', next); } catch (e) {}
+        apply(next);
+      });
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        var saved = '';
+        try { saved = localStorage.getItem('me_lang') || ''; } catch (e) {}
+        var nav = (navigator.language || '').toLowerCase();
+        if (q === 'en' || (!q && (saved === 'en' || (!saved && nav && nav.indexOf('tr') !== 0)))) {
+          apply('en');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

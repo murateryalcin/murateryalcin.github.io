@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Murat Eryalçın — Resmi Akıllı Dinleme Köprüsü</title>
+  <meta name="description" content="Murat Eryalçın — Hükümsüz (yeni tekli), Take Me Away, Melankoli (2026), Salla Salla, Seve Seve Vuruldum, Sarılıp Sana (2026) ve İyiyim Sanki şarkılarını doğrudan Spotify, Apple Music ve YouTube uygulamasında açın." />
+  <link rel="canonical" href="https://murateryalcin.github.io/dinle-media/kopru/" />
+  <meta property="og:title" content="Murat Eryalçın — Doğrudan Uygulamada Dinle" />
+  <meta property="og:description" content="Hükümsüz, Take Me Away, Melankoli, Salla Salla, Seve Seve Vuruldum, Sarılıp Sana ve İyiyim Sanki — tarayıcı engeline takılmadan tek dokunuşla Spotify, Apple Music veya YouTube uygulamasında açın." />
+  <meta property="og:type" content="music.playlist" />
+  <meta property="og:url" content="https://murateryalcin.github.io/dinle-media/kopru/" />
+  <meta property="og:site_name" content="Murat Eryalçın" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:image" content="https://murateryalcin.github.io/dinle-media/kopru/cover_hukumsuz.jpg" />
+  <meta property="og:image:width" content="600" />
+  <meta property="og:image:height" content="600" />
+  <meta property="og:image:alt" content="Murat Eryalçın — Hükümsüz tekli kapağı" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@murateryalcin" />
+  <meta name="twitter:title" content="Murat Eryalçın — Doğrudan Uygulamada Dinle" />
+  <meta name="twitter:description" content="Tek dokunuşla nakarat ön izlemesi ve Spotify, Apple Music, YouTube Music, YouTube bağlantıları." />
+  <meta name="twitter:image" content="https://murateryalcin.github.io/dinle-media/kopru/cover_hukumsuz.jpg" />
+  <meta name="twitter:image:alt" content="Murat Eryalçın — Hükümsüz tekli kapağı" />
+  <style>
+    :root {
+      --bg: #080a10;
+      --card: rgba(18, 22, 33, 0.92);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --spotify: #1db954;
+      --apple: #fa2d48;
+      --youtube: #ff0033;
+      --ytmusic: #ff4e45;
+      --accent: #60a5fa;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #172036 0%, var(--bg) 62%);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: calc(env(safe-area-inset-top, 0px) + 18px) 16px calc(env(safe-area-inset-bottom, 0px) + 28px);
+    }
+    .wrap {
+      width: 100%;
+      max-width: 430px;
+    }
+    .artist-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #bfdbfe;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.32);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: rgba(15, 19, 29, 0.85);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 650;
+      padding: 8px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: all 0.16s ease;
+    }
+    .tab-btn.active {
+      background: rgba(59, 130, 246, 0.22);
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.45);
+    }
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .cover-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 15px;
+      background: #0f131d;
+    }
+    .cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hook-play-overlay {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: rgba(8, 10, 16, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      cursor: pointer;
+    }
+    .hook-play-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12.5px;
+      font-weight: 650;
+    }
+    .play-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #08101f;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .hook-badge {
+      font-size: 11px;
+      color: #93c5fd;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .song-title {
+      margin: 0 0 4px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .song-sub {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .plat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .plat-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .plat-btn:active {
+      transform: scale(0.98);
+    }
+    .plat-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .plat-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .plat-cta {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .plat-spotify {
+      border-color: rgba(29, 185, 84, 0.45);
+      background: linear-gradient(90deg, rgba(29, 185, 84, 0.18), rgba(29, 185, 84, 0.06));
+    }
+    .plat-spotify .plat-cta { background: var(--spotify); color: #051b0d; }
+    .plat-apple {
+      border-color: rgba(250, 45, 72, 0.42);
+      background: linear-gradient(90deg, rgba(250, 45, 72, 0.17), rgba(250, 45, 72, 0.05));
+    }
+    .plat-apple .plat-cta { background: var(--apple); color: #fff; }
+    .plat-youtube {
+      border-color: rgba(255, 0, 51, 0.38);
+      background: linear-gradient(90deg, rgba(255, 0, 51, 0.15), rgba(255, 0, 51, 0.04));
+    }
+    .plat-youtube .plat-cta { background: var(--youtube); color: #fff; }
+    .plat-ytmusic {
+      border-color: rgba(255, 78, 69, 0.32);
+    }
+    .plat-ytmusic .plat-cta { background: rgba(255, 255, 255, 0.12); color: #f8fafc; }
+    .iab-note {
+      margin-top: 13px;
+      font-size: 11.8px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.45;
+    }
+    .footer-link {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 12.5px;
+    }
+    .footer-link a {
+      color: #93c5fd;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .story-box {
+      display: none;
+      margin: 0 0 15px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(217, 180, 94, 0.16), rgba(15, 19, 29, 0.92));
+      border: 1px solid rgba(217, 180, 94, 0.42);
+      color: #eef2ff;
+      font-size: 12.4px;
+      line-height: 1.5;
+    }
+    .story-box.visible { display: block; }
+    .story-box-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #f6e3ac;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div style="text-align:center;">
+      <span class="artist-pill">♪ Murat Eryalçın • Akıllı Uygulama Köprüsü</span>
+    </div>
+
+    <div class="tabs" id="songTabs">
+      <button class="tab-btn active" data-slug="hukumsuz" onclick="selectSong('hukumsuz')">Hükümsüz<br>(Yeni)</button>
+      <button class="tab-btn" data-slug="take-me-away" onclick="selectSong('take-me-away')">Take Me<br>Away 🌍</button>
+      <button class="tab-btn" data-slug="melankoli" onclick="selectSong('melankoli')">Melankoli<br>(2026)</button>
+      <button class="tab-btn" data-slug="salla-salla" onclick="selectSong('salla-salla')">Salla<br>Salla</button>
+      <button class="tab-btn" data-slug="seve-seve-vuruldum" onclick="selectSong('seve-seve-vuruldum')">Seve Seve<br>Vuruldum</button>
+      <button class="tab-btn" data-slug="sarilip-sana" onclick="selectSong('sarilip-sana')">Sarılıp Sana<br>(2026)</button>
+      <button class="tab-btn" data-slug="iyiyim-sanki" onclick="selectSong('iyiyim-sanki')">İyiyim<br>Sanki</button>
+    </div>
+
+    <div class="hero-card">
+      <div class="cover-wrap" onclick="toggleHookPreview()">
+        <img id="coverImg" src="/dinle-media/kopru/cover_hukumsuz.jpg" alt="Murat Eryalçın Kapak" />
+        <div class="hook-play-overlay">
+          <div class="hook-play-left">
+            <span class="play-circle" id="playIcon">▶</span>
+            <span id="hookLabel">Nakaratı Dinle</span>
+          </div>
+          <span class="hook-badge" id="hookMeta">Sadece Nakarat • Loop</span>
+        </div>
+      </div>
+
+      <h1 class="song-title" id="songTitle">HÜKÜMSÜZ</h1>
+      <p class="song-sub" id="songSub">Murat Eryalçın • Tarayıcıya takılmadan doğrudan uygulamada açılır</p>
+
+      <div class="story-box" id="songStoryBox"><div class="story-box-tag" id="songStoryTag">✦ ŞARKININ HİKAYESİ (2004 → 2011)</div><div id="songStoryText"></div></div>
+
+      <div class="plat-list">
+        <button class="plat-btn plat-spotify" type="button" onclick="openNativePlatform('spotify')">
+          <span class="plat-left">
+            <span class="plat-dot" style="background:#1db954"></span>
+            <span>Spotify</span>
+          </span>
+          <span class="plat-cta">Uygulamada Aç ＋</span>
+        </button>
+
+        <button class="plat-btn plat-apple" type="button" onclick="openNativePlatform('apple')">
+          <span class="plat-left">
+            <span class="plat-dot" style="background:#fa2d48"></span>
+            <span>Apple Music</span>
+          </span>
+          <span class="plat-cta">Uygulamada Dinle</span>
+        </button>
+
+        <button class="plat-btn plat-youtube" type="button" onclick="openNativePlatform('youtube')">
+          <span class="plat-left">
+            <span class="plat-dot" style="background:#ff0033"></span>
+            <span>YouTube</span>
+          </span>
+          <span class="plat-cta">Videoyu Aç</span>
+        </button>
+
+        <button class="plat-btn plat-ytmusic" type="button" onclick="openNativePlatform('ytmusic')">
+          <span class="plat-left">
+            <span class="plat-dot" style="background:#ff4e45"></span>
+            <span>YouTube Music</span>
+          </span>
+          <span class="plat-cta">Dinle</span>
+        </button>
+      </div>
+
+      <div class="iab-note" id="iabNote">
+        İpucu: Uygulama açıldığında <strong>＋ / Kaydet</strong> tuşuna dokunarak şarkıyı kütüphanenize ekleyebilirsiniz.
+      </div>
+    </div>
+
+    <div class="footer-link">
+      <a href="/sanatci">← Murat Eryalçın Resmi Sanatçı Sayfası &amp; Tüm Diskografi</a>
+    </div>
+  </div>
+
+  <audio id="hookAudio" loop preload="metadata" playsinline></audio>
+
+  <script>
+    const SONGS = {
+      "hukumsuz": {
+        title: "HÜKÜMSÜZ",
+        sub: "Murat Eryalçın • Yeni Tekli • 9 Kasım 2026",
+        hookMeta: "Sadece Nakarat • 28 sn",
+        hookSrc: "/dinle-media/kopru/hook_hukumsuz.mp3",
+        cover: "/dinle-media/kopru/cover_hukumsuz.jpg",
+        spotifyId: "65qRRxJ44ZBZEu9RUBxezZ",
+        applePath: "tr/album/h%C3%BCk%C3%BCms%C3%BCz/6832360599?i=6832360600",
+        ytId: "F7MN3pwsxNQ",
+        ytMusicId: "V8zjxsO-UtA",
+        isShort: true
+      },
+      "take-me-away": {
+        title: "TAKE ME AWAY",
+        sub: "Murat Eryalçın • Opens directly in your music app",
+        hookMeta: "Chorus Loop • 32s",
+        hookSrc: "/dinle-media/kopru/hook_take-me-away.mp3",
+        cover: "/dinle-media/kopru/cover_take-me-away.jpg",
+        spotifyId: "2weVRgMly6FbBkzdvDffxF",
+        applePath: "us/album/take-me-away/1810741703?i=1810741706",
+        ytId: "asCzp1B70YQ",
+        ytMusicId: "-vhJi-rMuvA",
+        isShort: false,
+        lang: "en"
+      },
+      "melankoli": {
+        title: "MELANKOLİ (2026 VERSION)",
+        sub: "Murat Eryalçın • 2026 Version",
+        hookMeta: "Sadece Nakarat • 42 sn",
+        hookSrc: "/dinle-media/kopru/hook_melankoli.mp3",
+        cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02c6442f9db17c290adb2557ea",
+        spotifyId: "78qO1MooafGTGCd8wFoLh9",
+        applePath: "tr/album/melankoli-2026-version/6769955218?i=6769955219",
+        ytId: "fDd0HFq6BNc",
+        ytMusicId: "RYyDdhXy2J0",
+        isShort: true
+      },
+      "salla-salla": {
+        title: "SALLA SALLA",
+        sub: "Murat Eryalçın • 2004 İlk Kayıt → 2011 Lola's World Records",
+        hookMeta: "Nakarat Ön İzleme • 50 sn",
+        storyTag: "✦ ŞARKININ GERÇEK HİKAYESİ (2004 → 2011)",
+        storyHtml: "İlk kaydı <strong>2004</strong> yılında aslında başka sanatçılar okusun diye yapıldı ve 7 yıl arşivde bekledi. Alman plak şirketi <strong>Lola’s World Records</strong> kaydı dinlediğinde eserin bizzat <strong>Murat Eryalçın’ın kendi okumasıyla</strong> yayınlanmasını istedi ve şarkı <strong>2011</strong>’de tüm dünyada dinleyicilerle buluştu.",
+        hookSrc: "/dinle-media/kopru/hook_salla-salla.mp3",
+        cover: "/dinle-media/kopru/cover_salla-salla.jpg",
+        spotifyId: "785aUzQjvIbYWx2B9Ow2Dw",
+        applePath: "tr/album/salla-salla/449848204?i=449848314",
+        ytId: "YJxbiWo18N8",
+        ytMusicId: "ZDPMJWSGGo8",
+        isShort: false
+      },
+      "seve-seve-vuruldum": {
+        title: "SEVE SEVE VURULDUM",
+        sub: "Murat Eryalçın • 2026 Single",
+        hookMeta: "Sadece Nakarat • 36 sn",
+        hookSrc: "/dinle-media/kopru/hook_seve-seve-vuruldum.mp3",
+        cover: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ba144ff398e8f0dc4a2df920",
+        spotifyId: "6XFHA6kMf0bEBh7Bbd90Xl",
+        applePath: "tr/album/seve-seve-vuruldum/6825087997?i=6825087998",
+        ytId: "UFlpwT_PVck",
+        ytMusicId: "GH3md_5_Ypc",
+        isShort: true
+      },
+      "sarilip-sana": {
+        title: "SARILIP SANA (2026)",
+        sub: "Murat Eryalçın • 2026 Version",
+        hookMeta: "Sadece Nakarat • 40 sn",
+        hookSrc: "/dinle-media/kopru/hook_sarilip-sana.mp3",
+        cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02bb27000c0abf5799ce2b5f0f",
+        spotifyId: "5wnsWaBj3JbSNS1pfmRBPg",
+        applePath: "tr/album/sarilip-sana/1896421222?i=6767198542",
+        ytId: "Q0X2gsT3Ays",
+        ytMusicId: "IltOjmeWT0s",
+        isShort: true
+      },
+      "iyiyim-sanki": {
+        title: "İYİYİM SANKİ",
+        sub: "Murat Eryalçın • Resmi Tekli",
+        hookMeta: "Sadece Nakarat • 40 sn",
+        hookSrc: "/dinle-media/kopru/hook_iyiyim-sanki.mp3",
+        cover: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e026195a2a53e588fba26a21630",
+        spotifyId: "5rVckqxtzyv1HggatSF007",
+        applePath: "tr/album/i-yi-yi-m-sanki/1892422343?i=1892422344",
+        ytId: "KpQEBuRIvPc",
+        ytMusicId: "JGSFdfw8vYA",
+        isShort: true
+      }
+    };
+
+    let currentSlug = "hukumsuz";
+    const audioEl = document.getElementById("hookAudio");
+
+    function selectSong(slug, updateUrl = true) {
+      if (!SONGS[slug]) slug = "hukumsuz";
+      currentSlug = slug;
+      const s = SONGS[slug];
+
+      audioEl.pause();
+      audioEl.src = s.hookSrc;
+      const isEn = s.lang === "en";
+      document.getElementById("playIcon").textContent = "▶";
+      document.getElementById("hookLabel").textContent = isEn ? "Play Chorus Loop" : "Nakaratı Dinle";
+
+      document.getElementById("coverImg").src = s.cover;
+      document.getElementById("songTitle").textContent = s.title;
+      document.getElementById("songSub").textContent = s.sub;
+      document.getElementById("hookMeta").textContent = s.hookMeta;
+      const stBox = document.getElementById("songStoryBox");
+      if (stBox) {
+        if (s.storyHtml) {
+          document.getElementById("songStoryTag").textContent = s.storyTag || "✦ ŞARKININ HİKAYESİ";
+          document.getElementById("songStoryText").innerHTML = s.storyHtml;
+          stBox.classList.add("visible");
+        } else {
+          stBox.classList.remove("visible");
+        }
+      }
+      const fLink = document.querySelector(".footer-link a");
+      if (fLink) {
+        fLink.href = slug === "salla-salla" ? "/sanatci#salla-salla-hikaye" : "/sanatci";
+      }
+      const ctas = document.querySelectorAll(".plat-cta");
+      if (ctas.length >= 4) {
+        ctas[0].textContent = isEn ? "Open in App ＋" : "Uygulamada Aç ＋";
+        ctas[1].textContent = isEn ? "Listen in App" : "Uygulamada Dinle";
+        ctas[2].textContent = isEn ? "Watch / Listen" : "Videoyu Aç";
+        ctas[3].textContent = isEn ? "Listen" : "Dinle";
+      }
+      const noteEl = document.getElementById("iabNote");
+      if (noteEl) {
+        noteEl.innerHTML = isEn
+          ? "Tip: Tap <strong>＋ / Save</strong> inside your music app to add <em>Take Me Away</em> to your library."
+          : "İpucu: Uygulama açıldığında <strong>＋ / Kaydet</strong> tuşuna dokunarak şarkıyı kütüphanenize ekleyebilirsiniz.";
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.slug === slug);
+      });
+
+      if (updateUrl) {
+        const u = new URL(window.location.href);
+        u.searchParams.set("s", slug);
+        window.history.replaceState({}, "", u.pathname + u.search);
+      }
+    }
+
+    function toggleHookPreview() {
+      const isEn = SONGS[currentSlug] && SONGS[currentSlug].lang === "en";
+      if (audioEl.paused) {
+        audioEl.play().then(() => {
+          document.getElementById("playIcon").textContent = "⏸";
+          document.getElementById("hookLabel").textContent = isEn ? "Loop Playing..." : "Nakarat Çalıyor (Loop)";
+        }).catch(() => {});
+      } else {
+        audioEl.pause();
+        document.getElementById("playIcon").textContent = "▶";
+        document.getElementById("hookLabel").textContent = isEn ? "Play Chorus Loop" : "Nakaratı Dinle";
+      }
+    }
+
+    function trackKopru(evType, platform = "") {
+      // Sayaç yalnız Me2AI stüdyo sunucusunda (/dinle) var; statik yayında (/dinle-media/ veya Netlify) boşuna 404 üretmesin
+      if (/(^|\.)(netlify\.app|github\.io)$/.test(location.hostname) || location.pathname.indexOf("/dinle-media/") === 0) return;
+      try {
+        const payload = JSON.stringify({
+          event: evType,
+          song: currentSlug,
+          platform: platform,
+          ref: document.referrer || ""
+        });
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon("/dinle/kopru-hit", new Blob([payload], { type: "application/json" }));
+        } else {
+          fetch("/dinle/kopru-hit", { method: "POST", headers: { "Content-Type": "application/json" }, body: payload, keepalive: true }).catch(() => {});
+        }
+      } catch (_) {}
+    }
+
+    function openNativePlatform(platform) {
+      trackKopru("click", platform);
+      audioEl.pause();
+      document.getElementById("playIcon").textContent = "▶";
+      const s = SONGS[currentSlug];
+      const ua = navigator.userAgent || "";
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      const isAndroid = /Android/i.test(ua);
+
+      if (platform === "spotify") {
+        const webUrl = `https://open.spotify.com/track/${s.spotifyId}`;
+        if (isAndroid) {
+          window.location.href = `intent://track/${s.spotifyId}#Intent;scheme=spotify;package=com.spotify.music;S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
+          return;
+        }
+        if (isIOS) {
+          const t0 = Date.now();
+          window.location.href = `spotify://track/${s.spotifyId}`;
+          setTimeout(() => {
+            if (document.visibilityState === "visible" && Date.now() - t0 < 2200) {
+              window.location.href = webUrl;
+            }
+          }, 1250);
+          return;
+        }
+        window.open(webUrl, "_blank", "noopener");
+        return;
+      }
+
+      if (platform === "apple") {
+        const webUrl = `https://music.apple.com/${s.applePath}&app=music`;
+        if (isIOS) {
+          const t0 = Date.now();
+          window.location.href = `music://music.apple.com/${s.applePath}&app=music`;
+          setTimeout(() => {
+            if (document.visibilityState === "visible" && Date.now() - t0 < 2200) {
+              window.location.href = webUrl;
+            }
+          }, 1200);
+          return;
+        }
+        window.open(webUrl, "_blank", "noopener");
+        return;
+      }
+
+      if (platform === "youtube") {
+        const webUrl = s.isShort
+          ? `https://www.youtube.com/shorts/${s.ytId}`
+          : `https://www.youtube.com/watch?v=${s.ytId}`;
+        if (isAndroid) {
+          const pathPart = s.isShort ? `shorts/${s.ytId}` : `watch?v=${s.ytId}`;
+          window.location.href = `intent://www.youtube.com/${pathPart}#Intent;package=com.google.android.youtube;scheme=https;S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
+          return;
+        }
+        if (isIOS) {
+          const t0 = Date.now();
+          window.location.href = `vnd.youtube://watch?v=${s.ytId}`;
+          setTimeout(() => {
+            if (document.visibilityState === "visible" && Date.now() - t0 < 2200) {
+              window.location.href = webUrl;
+            }
+          }, 1200);
+          return;
+        }
+        window.open(webUrl, "_blank", "noopener");
+        return;
+      }
+
+      if (platform === "ytmusic") {
+        const webUrl = `https://music.youtube.com/watch?v=${s.ytMusicId}`;
+        if (isIOS) {
+          const t0 = Date.now();
+          window.location.href = `youtubemusic://watch?v=${s.ytMusicId}`;
+          setTimeout(() => {
+            if (document.visibilityState === "visible" && Date.now() - t0 < 2200) {
+              window.location.href = webUrl;
+            }
+          }, 1200);
+          return;
+        }
+        window.open(webUrl, "_blank", "noopener");
+      }
+    }
+
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const initial = params.get("s") || "hukumsuz";
+      selectSong(initial, false);
+      trackKopru("view");
+    })();
+  </script>
+</body>
+</html>

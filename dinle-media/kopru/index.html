@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Murat Eryalçın — Resmi Akıllı Dinleme Köprüsü</title>
   <meta name="description" content="Murat Eryalçın — Senden Sonra Ben (yeni tekli), Hükümsüz, Take Me Away, Melankoli (2026), Salla Salla, Seve Seve Vuruldum, Sarılıp Sana (2026) ve İyiyim Sanki şarkılarını doğrudan Spotify, Apple Music ve YouTube uygulamasında açın." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050609'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23d9b45e' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='24' fill='%23f6e3ac'%3EME%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="/static/me-apple-touch-icon-180.png" />
   <link rel="canonical" href="https://murateryalcin.github.io/dinle-media/kopru/" />
   <meta property="og:title" content="Murat Eryalçın — Doğrudan Uygulamada Dinle" />
   <meta property="og:description" content="Senden Sonra Ben, Hükümsüz, Take Me Away, Melankoli, Salla Salla, Seve Seve Vuruldum, Sarılıp Sana ve İyiyim Sanki — tarayıcı engeline takılmadan tek dokunuşla Spotify, Apple Music veya YouTube uygulamasında açın." />
@@ -51,20 +53,59 @@
       width: 100%;
       max-width: 430px;
     }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
     .artist-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 12px;
+      gap: 6px;
+      min-width: 0;
+      font-size: 10.5px;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
       text-transform: uppercase;
       color: #bfdbfe;
       background: rgba(59, 130, 246, 0.14);
       border: 1px solid rgba(96, 165, 250, 0.32);
-      padding: 5px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
-      margin-bottom: 12px;
+    }
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      min-height: 28px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(96, 165, 250, 0.36);
+      background: rgba(59, 130, 246, 0.14);
+      color: #dbeafe;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+    }
+    .lang-btn:hover {
+      background: rgba(59, 130, 246, 0.26);
+      border-color: rgba(96, 165, 250, 0.6);
+      color: #fff;
+    }
+    .lang-btn:active {
+      transform: scale(0.96);
+    }
+    .lang-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
     .tabs {
       display: grid;
@@ -126,8 +167,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 13px;
+      gap: 8px;
+      padding: 10px 11px;
       border-radius: 13px;
       background: rgba(8, 10, 16, 0.82);
       backdrop-filter: blur(10px);
@@ -275,8 +316,9 @@
 </head>
 <body>
   <div class="wrap">
-    <div style="text-align:center;">
-      <span class="artist-pill">♪ Murat Eryalçın • Akıllı Uygulama Köprüsü</span>
+    <div class="top-bar">
+      <span class="artist-pill" id="artistPill">♪ Murat Eryalçın • Akıllı Uygulama Köprüsü</span>
+      <button type="button" class="lang-btn" id="langToggleBtn" onclick="toggleLanguage()" aria-label="Switch language to English" lang="en">EN</button>
     </div>
 
     <div class="tabs" id="songTabs">
@@ -347,18 +389,61 @@
     </div>
 
     <div class="footer-link">
-      <a href="/sanatci">← Murat Eryalçın Resmi Sanatçı Sayfası &amp; Tüm Diskografi</a>
+      <a href="/">← Murat Eryalçın Resmi Sanatçı Sayfası &amp; Tüm Diskografi</a>
     </div>
   </div>
 
   <audio id="hookAudio" loop preload="metadata" playsinline></audio>
 
   <script>
+    const UI_TEXT = {
+      tr: {
+        docTitle: "Murat Eryalçın — Resmi Akıllı Dinleme Köprüsü",
+        pill: "♪ Murat Eryalçın • Akıllı Uygulama Köprüsü",
+        toggleLabel: "EN",
+        toggleLangAttr: "en",
+        toggleAria: "Switch language to English",
+        coverAlt: "Murat Eryalçın Kapak",
+        hookPlay: "Nakaratı Dinle",
+        hookPlaying: "Nakarat Çalıyor (Loop)",
+        storyDefaultTag: "✦ ŞARKININ HİKAYESİ",
+        ctaSpotify: "Uygulamada Aç ＋",
+        ctaApple: "Uygulamada Dinle",
+        ctaYoutube: "Videoyu Aç",
+        ctaYtMusic: "Dinle",
+        iabNote: "İpucu: Uygulama açıldığında <strong>＋ / Kaydet</strong> tuşuna dokunarak şarkıyı kütüphanenize ekleyebilirsiniz.",
+        footerText: "← Murat Eryalçın Resmi Sanatçı Sayfası & Tüm Diskografi"
+      },
+      en: {
+        docTitle: "Murat Eryalçın • Official Smart Music Bridge",
+        pill: "♪ Murat Eryalçın • Smart App Bridge",
+        toggleLabel: "TR",
+        toggleLangAttr: "tr",
+        toggleAria: "Switch language to Turkish",
+        coverAlt: "Murat Eryalçın cover art",
+        hookPlay: "Play Chorus Loop",
+        hookPlaying: "Loop Playing...",
+        storyDefaultTag: "✦ STORY BEHIND THE SONG",
+        ctaSpotify: "Open in App ＋",
+        ctaApple: "Listen in App",
+        ctaYoutube: "Open Video",
+        ctaYoutubeIntl: "Watch / Listen",
+        ctaYtMusic: "Listen",
+        iabNote: "Tip: Tap <strong>＋ / Save</strong> inside your music app to save this track to your library.",
+        iabNoteTakeMeAway: "Tip: Tap <strong>＋ / Save</strong> inside your music app to add <em>Take Me Away</em> to your library.",
+        footerText: "← Murat Eryalçın Official Artist Page & Full Discography"
+      }
+    };
+
     const SONGS = {
       "senden-sonra-ben": {
         title: "SENDEN SONRA BEN",
+        tabHtml: "Senden Sonra<br>Ben (Yeni)",
+        tabHtmlEn: "Senden Sonra<br>Ben (New)",
         sub: "Murat Eryalçın • Yeni Tekli • 26 Kasım 2026",
+        subEn: "Murat Eryalçın • New Single • 26 November 2026",
         hookMeta: "Sadece Nakarat • 29 sn",
+        hookMetaEn: "Chorus Only • 29s",
         hookSrc: "/dinle-media/kopru/hook_senden-sonra-ben.mp3",
         cover: "/dinle-media/kopru/cover_senden-sonra-ben.jpg",
         spotifyId: "51NJagGdJkgOsKT3vSD0oj",
@@ -370,7 +455,9 @@
       "hukumsuz": {
         title: "HÜKÜMSÜZ",
         sub: "Murat Eryalçın • Tekli • 9 Kasım 2026",
+        subEn: "Murat Eryalçın • Single • 9 November 2026",
         hookMeta: "Sadece Nakarat • 28 sn",
+        hookMetaEn: "Chorus Only • 28s",
         hookSrc: "/dinle-media/kopru/hook_hukumsuz.mp3",
         cover: "/dinle-media/kopru/cover_hukumsuz.jpg",
         spotifyId: "65qRRxJ44ZBZEu9RUBxezZ",
@@ -382,7 +469,9 @@
       "take-me-away": {
         title: "TAKE ME AWAY",
         sub: "Murat Eryalçın • Opens directly in your music app",
+        subEn: "Murat Eryalçın • Opens directly in your music app",
         hookMeta: "Chorus Loop • 32s",
+        hookMetaEn: "Chorus Loop • 32s",
         hookSrc: "/dinle-media/kopru/hook_take-me-away.mp3",
         cover: "/dinle-media/kopru/cover_take-me-away.jpg",
         spotifyId: "2weVRgMly6FbBkzdvDffxF",
@@ -395,7 +484,9 @@
       "melankoli": {
         title: "MELANKOLİ (2026 VERSION)",
         sub: "Murat Eryalçın • 2026 Version",
+        subEn: "Murat Eryalçın • 2026 Version",
         hookMeta: "Sadece Nakarat • 42 sn",
+        hookMetaEn: "Chorus Only • 42s",
         hookSrc: "/dinle-media/kopru/hook_melankoli.mp3",
         cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02c6442f9db17c290adb2557ea",
         spotifyId: "78qO1MooafGTGCd8wFoLh9",
@@ -407,9 +498,13 @@
       "salla-salla": {
         title: "SALLA SALLA",
         sub: "Murat Eryalçın • 2004 İlk Kayıt → 2011 Lola's World Records",
+        subEn: "Murat Eryalçın • 2004 First Recording → 2011 Lola's World Records",
         hookMeta: "Nakarat Ön İzleme • 50 sn",
+        hookMetaEn: "Chorus Preview • 50s",
         storyTag: "✦ ŞARKININ GERÇEK HİKAYESİ (2004 → 2011)",
+        storyTagEn: "✦ STORY BEHIND THE SONG (2004 → 2011)",
         storyHtml: "İlk kaydı <strong>2004</strong> yılında aslında başka sanatçılar okusun diye yapıldı ve 7 yıl arşivde bekledi. Alman plak şirketi <strong>Lola’s World Records</strong> kaydı dinlediğinde eserin bizzat <strong>Murat Eryalçın’ın kendi okumasıyla</strong> yayınlanmasını istedi ve şarkı <strong>2011</strong>’de tüm dünyada dinleyicilerle buluştu.",
+        storyEn: "Originally recorded in <strong>2004</strong> for other artists to sing, this track stayed in the archive for seven years. When German label <strong>Lola’s World Records</strong> heard the demo, they asked to release it with <strong>Murat Eryalçın’s own vocals</strong>, bringing it to listeners worldwide in <strong>2011</strong>.",
         hookSrc: "/dinle-media/kopru/hook_salla-salla.mp3",
         cover: "/dinle-media/kopru/cover_salla-salla.jpg",
         spotifyId: "785aUzQjvIbYWx2B9Ow2Dw",
@@ -421,7 +516,9 @@
       "seve-seve-vuruldum": {
         title: "SEVE SEVE VURULDUM",
         sub: "Murat Eryalçın • 2026 Single",
+        subEn: "Murat Eryalçın • 2026 Single",
         hookMeta: "Sadece Nakarat • 36 sn",
+        hookMetaEn: "Chorus Only • 36s",
         hookSrc: "/dinle-media/kopru/hook_seve-seve-vuruldum.mp3",
         cover: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ba144ff398e8f0dc4a2df920",
         spotifyId: "6XFHA6kMf0bEBh7Bbd90Xl",
@@ -433,7 +530,9 @@
       "sarilip-sana": {
         title: "SARILIP SANA (2026)",
         sub: "Murat Eryalçın • 2026 Version",
+        subEn: "Murat Eryalçın • 2026 Version",
         hookMeta: "Sadece Nakarat • 40 sn",
+        hookMetaEn: "Chorus Only • 40s",
         hookSrc: "/dinle-media/kopru/hook_sarilip-sana.mp3",
         cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02bb27000c0abf5799ce2b5f0f",
         spotifyId: "5wnsWaBj3JbSNS1pfmRBPg",
@@ -445,7 +544,9 @@
       "iyiyim-sanki": {
         title: "İYİYİM SANKİ",
         sub: "Murat Eryalçın • Resmi Tekli",
+        subEn: "Murat Eryalçın • Official Single",
         hookMeta: "Sadece Nakarat • 40 sn",
+        hookMetaEn: "Chorus Only • 40s",
         hookSrc: "/dinle-media/kopru/hook_iyiyim-sanki.mp3",
         cover: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e026195a2a53e588fba26a21630",
         spotifyId: "5rVckqxtzyv1HggatSF007",
@@ -457,7 +558,131 @@
     };
 
     let currentSlug = "senden-sonra-ben";
+    let pageLang = "tr";
     const audioEl = document.getElementById("hookAudio");
+
+    function detectInitialLang() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qLang = (params.get("lang") || "").toLowerCase();
+        if (qLang === "en" || qLang === "tr") return qLang;
+      } catch (_) {}
+      try {
+        const saved = (localStorage.getItem("me_lang") || "").toLowerCase();
+        if (saved === "en" || saved === "tr") return saved;
+      } catch (_) {}
+      return "tr";
+    }
+
+    function isSongEnglish(song) {
+      return pageLang === "en" || Boolean(song && song.lang === "en");
+    }
+
+    function syncHookLabel() {
+      const s = SONGS[currentSlug];
+      const t = isSongEnglish(s) ? UI_TEXT.en : UI_TEXT.tr;
+      const playing = !audioEl.paused && !audioEl.ended;
+      document.getElementById("playIcon").textContent = playing ? "⏸" : "▶";
+      document.getElementById("hookLabel").textContent = playing ? t.hookPlaying : t.hookPlay;
+    }
+
+    function syncFooterLink() {
+      const fLink = document.querySelector(".footer-link a");
+      if (!fLink) return;
+      const t = pageLang === "en" ? UI_TEXT.en : UI_TEXT.tr;
+      fLink.textContent = t.footerText;
+      const langQuery = pageLang === "en" ? "?lang=en" : "";
+      const hashPart = currentSlug === "salla-salla" ? "#salla-salla-hikaye" : "";
+      fLink.href = "/" + langQuery + hashPart;
+    }
+
+    function renderSongTexts(slug) {
+      const s = SONGS[slug];
+      if (!s) return;
+      const isEn = isSongEnglish(s);
+      const t = isEn ? UI_TEXT.en : UI_TEXT.tr;
+
+      const coverEl = document.getElementById("coverImg");
+      coverEl.src = s.cover;
+      coverEl.alt = t.coverAlt;
+
+      document.getElementById("songTitle").textContent = s.title;
+      document.getElementById("songSub").textContent = isEn ? (s.subEn || s.sub) : s.sub;
+      document.getElementById("hookMeta").textContent = isEn ? (s.hookMetaEn || s.hookMeta) : s.hookMeta;
+      syncHookLabel();
+
+      const stBox = document.getElementById("songStoryBox");
+      if (stBox) {
+        const storyBody = isEn ? (s.storyEn || s.storyHtml) : s.storyHtml;
+        if (storyBody) {
+          const tagText = isEn ? (s.storyTagEn || s.storyTag || t.storyDefaultTag) : (s.storyTag || t.storyDefaultTag);
+          document.getElementById("songStoryTag").textContent = tagText;
+          document.getElementById("songStoryText").innerHTML = storyBody;
+          stBox.classList.add("visible");
+        } else {
+          document.getElementById("songStoryTag").textContent = t.storyDefaultTag;
+          document.getElementById("songStoryText").innerHTML = "";
+          stBox.classList.remove("visible");
+        }
+      }
+
+      const ctas = document.querySelectorAll(".plat-cta");
+      if (ctas.length >= 4) {
+        ctas[0].textContent = t.ctaSpotify;
+        ctas[1].textContent = t.ctaApple;
+        ctas[2].textContent = isEn ? (s.lang === "en" ? UI_TEXT.en.ctaYoutubeIntl : UI_TEXT.en.ctaYoutube) : UI_TEXT.tr.ctaYoutube;
+        ctas[3].textContent = t.ctaYtMusic;
+      }
+
+      const noteEl = document.getElementById("iabNote");
+      if (noteEl) {
+        noteEl.innerHTML = isEn
+          ? (slug === "take-me-away" ? UI_TEXT.en.iabNoteTakeMeAway : UI_TEXT.en.iabNote)
+          : UI_TEXT.tr.iabNote;
+      }
+
+      syncFooterLink();
+    }
+
+    function applyPageLanguage(lang, persist) {
+      pageLang = lang === "en" ? "en" : "tr";
+      document.documentElement.lang = pageLang;
+      if (persist) {
+        try { localStorage.setItem("me_lang", pageLang); } catch (_) {}
+        try {
+          const u = new URL(window.location.href);
+          if (u.searchParams.has("lang")) {
+            u.searchParams.set("lang", pageLang);
+            window.history.replaceState({}, "", u.pathname + u.search + u.hash);
+          }
+        } catch (_) {}
+      }
+
+      const ui = pageLang === "en" ? UI_TEXT.en : UI_TEXT.tr;
+      document.title = ui.docTitle;
+      const pillEl = document.getElementById("artistPill");
+      if (pillEl) pillEl.textContent = ui.pill;
+
+      const langBtn = document.getElementById("langToggleBtn");
+      if (langBtn) {
+        langBtn.textContent = ui.toggleLabel;
+        langBtn.lang = ui.toggleLangAttr;
+        langBtn.setAttribute("aria-label", ui.toggleAria);
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        const st = SONGS[b.dataset.slug];
+        if (st && (st.tabHtml || st.tabHtmlEn)) {
+          b.innerHTML = pageLang === "en" ? (st.tabHtmlEn || st.tabHtml) : st.tabHtml;
+        }
+      });
+
+      renderSongTexts(currentSlug);
+    }
+
+    function toggleLanguage() {
+      applyPageLanguage(pageLang === "tr" ? "en" : "tr", true);
+    }
 
     function selectSong(slug, updateUrl = true) {
       if (!SONGS[slug]) slug = "senden-sonra-ben";
@@ -466,41 +691,7 @@
 
       audioEl.pause();
       audioEl.src = s.hookSrc;
-      const isEn = s.lang === "en";
-      document.getElementById("playIcon").textContent = "▶";
-      document.getElementById("hookLabel").textContent = isEn ? "Play Chorus Loop" : "Nakaratı Dinle";
-
-      document.getElementById("coverImg").src = s.cover;
-      document.getElementById("songTitle").textContent = s.title;
-      document.getElementById("songSub").textContent = s.sub;
-      document.getElementById("hookMeta").textContent = s.hookMeta;
-      const stBox = document.getElementById("songStoryBox");
-      if (stBox) {
-        if (s.storyHtml) {
-          document.getElementById("songStoryTag").textContent = s.storyTag || "✦ ŞARKININ HİKAYESİ";
-          document.getElementById("songStoryText").innerHTML = s.storyHtml;
-          stBox.classList.add("visible");
-        } else {
-          stBox.classList.remove("visible");
-        }
-      }
-      const fLink = document.querySelector(".footer-link a");
-      if (fLink) {
-        fLink.href = slug === "salla-salla" ? "/sanatci#salla-salla-hikaye" : "/sanatci";
-      }
-      const ctas = document.querySelectorAll(".plat-cta");
-      if (ctas.length >= 4) {
-        ctas[0].textContent = isEn ? "Open in App ＋" : "Uygulamada Aç ＋";
-        ctas[1].textContent = isEn ? "Listen in App" : "Uygulamada Dinle";
-        ctas[2].textContent = isEn ? "Watch / Listen" : "Videoyu Aç";
-        ctas[3].textContent = isEn ? "Listen" : "Dinle";
-      }
-      const noteEl = document.getElementById("iabNote");
-      if (noteEl) {
-        noteEl.innerHTML = isEn
-          ? "Tip: Tap <strong>＋ / Save</strong> inside your music app to add <em>Take Me Away</em> to your library."
-          : "İpucu: Uygulama açıldığında <strong>＋ / Kaydet</strong> tuşuna dokunarak şarkıyı kütüphanenize ekleyebilirsiniz.";
-      }
+      renderSongTexts(slug);
 
       document.querySelectorAll(".tab-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.slug === slug);
@@ -514,16 +705,13 @@
     }
 
     function toggleHookPreview() {
-      const isEn = SONGS[currentSlug] && SONGS[currentSlug].lang === "en";
       if (audioEl.paused) {
         audioEl.play().then(() => {
-          document.getElementById("playIcon").textContent = "⏸";
-          document.getElementById("hookLabel").textContent = isEn ? "Loop Playing..." : "Nakarat Çalıyor (Loop)";
+          syncHookLabel();
         }).catch(() => {});
       } else {
         audioEl.pause();
-        document.getElementById("playIcon").textContent = "▶";
-        document.getElementById("hookLabel").textContent = isEn ? "Play Chorus Loop" : "Nakaratı Dinle";
+        syncHookLabel();
       }
     }
 
@@ -548,7 +736,7 @@
     function openNativePlatform(platform) {
       trackKopru("click", platform);
       audioEl.pause();
-      document.getElementById("playIcon").textContent = "▶";
+      syncHookLabel();
       const s = SONGS[currentSlug];
       const ua = navigator.userAgent || "";
       const isIOS = /iPhone|iPad|iPod/i.test(ua);
@@ -632,7 +820,9 @@
     (function init() {
       const params = new URLSearchParams(window.location.search);
       const initial = params.get("s") || "senden-sonra-ben";
-      selectSong(initial, false);
+      currentSlug = SONGS[initial] ? initial : "senden-sonra-ben";
+      applyPageLanguage(detectInitialLang(), false);
+      selectSong(currentSlug, false);
       trackKopru("view");
     })();
   </script>

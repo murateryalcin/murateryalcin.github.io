@@ -4,24 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Murat Eryalçın — Resmi Akıllı Dinleme Köprüsü</title>
-  <meta name="description" content="Murat Eryalçın — Hükümsüz (yeni tekli), Take Me Away, Melankoli (2026), Salla Salla, Seve Seve Vuruldum, Sarılıp Sana (2026) ve İyiyim Sanki şarkılarını doğrudan Spotify, Apple Music ve YouTube uygulamasında açın." />
+  <meta name="description" content="Murat Eryalçın — Senden Sonra Ben (yeni tekli), Hükümsüz, Take Me Away, Melankoli (2026), Salla Salla, Seve Seve Vuruldum, Sarılıp Sana (2026) ve İyiyim Sanki şarkılarını doğrudan Spotify, Apple Music ve YouTube uygulamasında açın." />
   <link rel="canonical" href="https://murateryalcin.github.io/dinle-media/kopru/" />
   <meta property="og:title" content="Murat Eryalçın — Doğrudan Uygulamada Dinle" />
-  <meta property="og:description" content="Hükümsüz, Take Me Away, Melankoli, Salla Salla, Seve Seve Vuruldum, Sarılıp Sana ve İyiyim Sanki — tarayıcı engeline takılmadan tek dokunuşla Spotify, Apple Music veya YouTube uygulamasında açın." />
+  <meta property="og:description" content="Senden Sonra Ben, Hükümsüz, Take Me Away, Melankoli, Salla Salla, Seve Seve Vuruldum, Sarılıp Sana ve İyiyim Sanki — tarayıcı engeline takılmadan tek dokunuşla Spotify, Apple Music veya YouTube uygulamasında açın." />
   <meta property="og:type" content="music.playlist" />
   <meta property="og:url" content="https://murateryalcin.github.io/dinle-media/kopru/" />
   <meta property="og:site_name" content="Murat Eryalçın" />
   <meta property="og:locale" content="tr_TR" />
-  <meta property="og:image" content="https://murateryalcin.github.io/dinle-media/kopru/cover_hukumsuz.jpg" />
+  <meta property="og:image" content="https://murateryalcin.github.io/dinle-media/kopru/cover_senden-sonra-ben.jpg" />
   <meta property="og:image:width" content="600" />
   <meta property="og:image:height" content="600" />
-  <meta property="og:image:alt" content="Murat Eryalçın — Hükümsüz tekli kapağı" />
+  <meta property="og:image:alt" content="Murat Eryalçın — Senden Sonra Ben tekli kapağı" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@murateryalcin" />
   <meta name="twitter:title" content="Murat Eryalçın — Doğrudan Uygulamada Dinle" />
   <meta name="twitter:description" content="Tek dokunuşla nakarat ön izlemesi ve Spotify, Apple Music, YouTube Music, YouTube bağlantıları." />
-  <meta name="twitter:image" content="https://murateryalcin.github.io/dinle-media/kopru/cover_hukumsuz.jpg" />
-  <meta name="twitter:image:alt" content="Murat Eryalçın — Hükümsüz tekli kapağı" />
+  <meta name="twitter:image" content="https://murateryalcin.github.io/dinle-media/kopru/cover_senden-sonra-ben.jpg" />
+  <meta name="twitter:image:alt" content="Murat Eryalçın — Senden Sonra Ben tekli kapağı" />
   <style>
     :root {
       --bg: #080a10;
@@ -280,7 +280,8 @@
     </div>
 
     <div class="tabs" id="songTabs">
-      <button class="tab-btn active" data-slug="hukumsuz" onclick="selectSong('hukumsuz')">Hükümsüz<br>(Yeni)</button>
+      <button class="tab-btn active" data-slug="senden-sonra-ben" onclick="selectSong('senden-sonra-ben')">Senden Sonra<br>Ben (Yeni)</button>
+      <button class="tab-btn" data-slug="hukumsuz" onclick="selectSong('hukumsuz')">Hükümsüz<br>(2026)</button>
       <button class="tab-btn" data-slug="take-me-away" onclick="selectSong('take-me-away')">Take Me<br>Away 🌍</button>
       <button class="tab-btn" data-slug="melankoli" onclick="selectSong('melankoli')">Melankoli<br>(2026)</button>
       <button class="tab-btn" data-slug="salla-salla" onclick="selectSong('salla-salla')">Salla<br>Salla</button>
@@ -291,7 +292,7 @@
 
     <div class="hero-card">
       <div class="cover-wrap" onclick="toggleHookPreview()">
-        <img id="coverImg" src="/dinle-media/kopru/cover_hukumsuz.jpg" alt="Murat Eryalçın Kapak" />
+        <img id="coverImg" src="/dinle-media/kopru/cover_senden-sonra-ben.jpg" alt="Murat Eryalçın Kapak" />
         <div class="hook-play-overlay">
           <div class="hook-play-left">
             <span class="play-circle" id="playIcon">▶</span>
@@ -301,7 +302,7 @@
         </div>
       </div>
 
-      <h1 class="song-title" id="songTitle">HÜKÜMSÜZ</h1>
+      <h1 class="song-title" id="songTitle">SENDEN SONRA BEN</h1>
       <p class="song-sub" id="songSub">Murat Eryalçın • Tarayıcıya takılmadan doğrudan uygulamada açılır</p>
 
       <div class="story-box" id="songStoryBox"><div class="story-box-tag" id="songStoryTag">✦ ŞARKININ HİKAYESİ (2004 → 2011)</div><div id="songStoryText"></div></div>
@@ -354,9 +355,21 @@
 
   <script>
     const SONGS = {
+      "senden-sonra-ben": {
+        title: "SENDEN SONRA BEN",
+        sub: "Murat Eryalçın • Yeni Tekli • 26 Kasım 2026",
+        hookMeta: "Sadece Nakarat • 29 sn",
+        hookSrc: "/dinle-media/kopru/hook_senden-sonra-ben.mp3",
+        cover: "/dinle-media/kopru/cover_senden-sonra-ben.jpg",
+        spotifyId: "51NJagGdJkgOsKT3vSD0oj",
+        applePath: "tr/album/senden-sonra-ben/6839301164?i=6839301165",
+        ytId: "FWfw7g0LB3I",
+        ytMusicId: "-u6N55eR548",
+        isShort: false
+      },
       "hukumsuz": {
         title: "HÜKÜMSÜZ",
-        sub: "Murat Eryalçın • Yeni Tekli • 9 Kasım 2026",
+        sub: "Murat Eryalçın • Tekli • 9 Kasım 2026",
         hookMeta: "Sadece Nakarat • 28 sn",
         hookSrc: "/dinle-media/kopru/hook_hukumsuz.mp3",
         cover: "/dinle-media/kopru/cover_hukumsuz.jpg",
@@ -443,11 +456,11 @@
       }
     };
 
-    let currentSlug = "hukumsuz";
+    let currentSlug = "senden-sonra-ben";
     const audioEl = document.getElementById("hookAudio");
 
     function selectSong(slug, updateUrl = true) {
-      if (!SONGS[slug]) slug = "hukumsuz";
+      if (!SONGS[slug]) slug = "senden-sonra-ben";
       currentSlug = slug;
       const s = SONGS[slug];
 
@@ -618,7 +631,7 @@
 
     (function init() {
       const params = new URLSearchParams(window.location.search);
-      const initial = params.get("s") || "hukumsuz";
+      const initial = params.get("s") || "senden-sonra-ben";
       selectSong(initial, false);
       trackKopru("view");
     })();

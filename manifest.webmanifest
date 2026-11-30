@@ -1,7 +1,7 @@
 {
   "name": "Murat Eryalçın — Resmi Sanatçı Sayfası",
   "short_name": "Murat Eryalçın",
-  "description": "Söz yazarı, besteci, aranjör. Yeni tekli Hükümsüz, şarkı hikâyeleri ve 55 resmi yayın.",
+  "description": "Söz yazarı, besteci, aranjör. Yeni tekli Senden Sonra Ben, şarkı hikâyeleri ve 56 resmi yayın.",
   "lang": "tr",
   "dir": "ltr",
   "id": "/",
@@ -36,9 +36,9 @@
   ],
   "shortcuts": [
     {
-      "name": "Yeni tekli: Hükümsüz",
-      "short_name": "Hükümsüz",
-      "url": "/?s=hukumsuz",
+      "name": "Yeni tekli: Senden Sonra Ben",
+      "short_name": "Senden Sonra Ben",
+      "url": "/?s=senden-sonra-ben",
       "icons": [
         {
           "src": "/static/me-icon-192.png",
